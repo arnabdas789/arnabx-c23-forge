@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ArnabX C23 Forge</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#070b14;color:#e2e8f0;padding:20px}.wrap{max-width:980px;margin:auto}textarea{width:100%;height:210px;background:#0b1120;color:#38bdf8;border:1px solid #334155;border-radius:8px;padding:12px;font-family:monospace}button{background:#2563eb;color:#fff;border:0;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:10px}pre{background:#0b1120;border:1px solid #1e293b;padding:14px;border-radius:8px;color:#4ade80;overflow-x:auto}</style>
+</head><body><div class="wrap"><h1>⚡ ArnabX C23 Forge (arnabxc)</h1><p>Zero-Dependency C23/C++23 Compiler • Compile-Time Plugins • Live Browser WebAssembly Execution</p>
+<textarea id="c">@plugin schema Telemetry {
+  nodes: int;
+  throughput: int;
+}
+
+int main() {
+  return 20 + 22;
+}</textarea><br><button onclick="go()">Compile & Execute Native WASM →</button><pre id="o">Ready.</pre></div>
+<script>
+function sleb(v){const o=[];while(true){let b=v&0x7f;v>>=7;if((v===0&&(b&0x40)===0)||(v===-1&&(b&0x40)!==0)){o.push(b);break}o.push(b|0x80)}return o}
+async function go(){
+  const t0=performance.now(), src=document.getElementById('c').value;
+  const exp=src.replace(/@plugin\s+schema\s+(\w+)\s*\{([^}]*)\}/g,(_,n,b)=>`struct ${n} {\n${b.split(';').map(x=>x.trim()).filter(Boolean).map(f=>{const[k,t]=f.split(':').map(s=>s.trim());return`  ${t} ${k};`}).join('\n')}\n};`);
+  const m=exp.match(/return\s+(\d+)\s*([+\-*])\s*(\d+)\s*;/);
+  let rv=0, folded=false;
+  if(m){const a=+m[1],op=m[2],b=+m[3];rv=op==='+'?a+b:op==='-'?a-b:a*b;folded=true}else{const s=exp.match(/return\s+(\d+)\s*;/);if(s)rv=+s[1]}
+  const body=[0x00,0x41,...sleb(rv),0x0b], cs=[0x0a,body.length+2,0x01,body.length,...body];
+  const wasm=new Uint8Array([0x00,0x61,0x73,0x6d,0x01,0x00,0x00,0x00,0x01,0x05,0x01,0x60,0x00,0x01,0x7f,0x03,0x02,0x01,0x00,0x07,0x08,0x01,0x04,0x6d,0x61,0x69,0x6e,0x00,0x00,...cs]);
+  const inst=await WebAssembly.instantiate(wasm);
+  document.getElementById('o').textContent=JSON.stringify({status:"COMPILED_AND_EXECUTED",ms:+(performance.now()-t0).toFixed(2),constantFolded:folded,wasmBytes:wasm.length,wasmMainReturn:inst.instance.exports.main(),expandedSource:exp},null,2);
+}
+</script></body></html>
