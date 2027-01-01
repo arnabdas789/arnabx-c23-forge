@@ -5,3 +5,5 @@ Zero-dependency C23 & C++23 compiler with zero-cost compile-time plugins, consta
 - Live Browser Compiler IDE: https://arnabdas789.github.io/arnabx-c23-forge/
 - CLI Usage: python3 src/arnabxc.py input.c -o out.wasm --json
 - Test Suite: python3 tests/test_compiler.py
+
+- Supports `--json` structured AST diagnostics and WebAssembly header verification.
