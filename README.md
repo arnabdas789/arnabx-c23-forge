@@ -84,3 +84,4 @@ Zero-dependency C23 & C++23 compiler with zero-cost compile-time plugins, consta
 - Scale 10x verification pass #189
 - Scale 10x verification pass #190
 - Scale 10x verification pass #191
+- Scale 10x verification pass #192
