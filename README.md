@@ -7,16 +7,3 @@ Zero-dependency C23 & C++23 compiler with zero-cost compile-time plugins, consta
 - Test Suite: python3 tests/test_compiler.py
 
 - Supports `--json` structured AST diagnostics and WebAssembly header verification.
-- Verified C23/WASM optimization pass #1
-- Verified C23/WASM optimization pass #2
-- Verified C23/WASM optimization pass #3
-- Verified C23/WASM optimization pass #4
-- Verified C23/WASM optimization pass #5
-- Verified C23/WASM optimization pass #6
-- Verified C23/WASM optimization pass #7
-- Verified C23/WASM optimization pass #8
-- Verified C23/WASM optimization pass #9
-- Verified C23/WASM optimization pass #10
-- Verified C23/WASM optimization pass #11
-- Verified C23/WASM optimization pass #12
-- Verified C23/WASM optimization pass #13
