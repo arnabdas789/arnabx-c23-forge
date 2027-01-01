@@ -21,3 +21,4 @@ Zero-dependency C23 & C++23 compiler with zero-cost compile-time plugins, consta
 - Verified C23/WASM optimization pass #12
 - Verified C23/WASM optimization pass #13
 - Optimization verification pass #17
+- Optimization verification pass #18
