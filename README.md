@@ -20,3 +20,4 @@
 
 </div>
 - Scale 10x verification pass #1001
+- Scale 10x verification pass #1002
