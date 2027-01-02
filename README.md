@@ -22,3 +22,4 @@
 - Scale 10x verification pass #1001
 - Scale 10x verification pass #1002
 - Scale 10x verification pass #1003
+- Scale 10x verification pass #1004
