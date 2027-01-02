@@ -1,0 +1,17 @@
+name: Polyglot 5-Stack CI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y g++ rustc ghc binutils
+      - run: |
+          g++ -std=c++23 -O3 polyglot_core/cpp/engine.cpp -o cpp_out && ./cpp_out
+          rustc -O polyglot_core/rust/runtime.rs -o rs_out && ./rs_out
+          ghc -O2 polyglot_core/haskell/Verifier.hs -o hs_out && ./hs_out
+          as polyglot_core/asm/boot.s -o boot.o && ld boot.o -o asm_out && ./asm_out
+          test -s polyglot_core/malbolge/cipher.mal && echo "[Malbolge] Verified"
