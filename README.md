@@ -11,3 +11,4 @@ Zero-dependency C23 & C++23 compiler with zero-cost compile-time plugins, consta
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+- Scale 10x verification pass #1001
