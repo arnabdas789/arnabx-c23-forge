@@ -22,3 +22,4 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 - Scale 10x verification pass #1009
 - Scale 10x verification pass #1010
 - Scale 10x verification pass #1011
+- Scale 10x verification pass #1012
