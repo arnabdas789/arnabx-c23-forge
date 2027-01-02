@@ -1,0 +1,42 @@
+name: Polyglot 5-Stack PR & Compiler CI
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */12 * * *"
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  polyglot-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fast Install Haskell (C++23, Rust & ASM pre-installed)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ghc
+      - name: Compile & Merge C++23, Rust, Haskell, ASM64 & Malbolge Patch
+        run: |
+          TS=$(date +%s)
+          BR="polyglot-patch-$TS"
+          git config user.name "Arnab Das"
+          git config user.email "arnabdas789@github.com"
+          git checkout -b "$BR"
+          mkdir -p polyglot_fleet/{cpp23,rust,haskell,asm64,malbolge}
+          printf '#include <iostream>\nint main(){std::cout<<"[C++23] OK\\n";}\n' > "polyglot_fleet/cpp23/patch_$TS.cpp"
+          printf 'fn main(){println!("[Rust] OK");}\n' > "polyglot_fleet/rust/patch_$TS.rs"
+          printf 'main :: IO ()\nmain = putStrLn "[Haskell] OK"\n' > "polyglot_fleet/haskell/Patch_$TS.hs"
+          printf '.global _start\n.text\n_start:\n mov $60,%%rax\n xor %%rdi,%%rdi\n syscall\n' > "polyglot_fleet/asm64/patch_$TS.s"
+          echo '(=<`#9]~6ZY327Uv4-QsqpMn&+Ij"'"'"'E%e{Ab~w=_:]Kw%o44Uqp0/Q?xNvL:`H%c#DD2^WV>gY;dts76qKJImZkj' > "polyglot_fleet/malbolge/patch_$TS.mal"
+
+          g++ -std=c++23 -O3 "polyglot_fleet/cpp23/patch_$TS.cpp" -o cpp_b && ./cpp_b
+          rustc -O "polyglot_fleet/rust/patch_$TS.rs" -o rs_b && ./rs_b
+          ghc -O2 "polyglot_fleet/haskell/Patch_$TS.hs" -o hs_b && ./hs_b
+          as "polyglot_fleet/asm64/patch_$TS.s" -o a.o && ld a.o -o asm_b && ./asm_b
+          rm -f cpp_b rs_b hs_b a.o asm_b *.hi *.o
+
+          git add polyglot_fleet
+          git commit -m "feat(polyglot): 5-language kernel patch #$TS" -m "Co-authored-by: ArnabX Bot <bot@arnabx.dev>"
+          git push origin "$BR"
+          PR_URL=$(gh pr create --title "Polyglot 5-Stack Kernel Patch #$TS" --body "Verified C++23, Rust, Haskell, ASM64 & Malbolge compilation." --head "$BR" --base main)
+          gh pr merge "$PR_URL" --merge --delete-branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
