@@ -9,3 +9,4 @@ Zero-dependency C23 & C++23 compiler with zero-cost compile-time plugins, consta
 - Supports `--json` structured AST diagnostics and WebAssembly header verification.
 - Scale 10x verification pass #1001
 - Scale 10x verification pass #1002
+- Scale 10x verification pass #1003
